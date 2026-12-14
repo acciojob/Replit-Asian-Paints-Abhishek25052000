@@ -1,16 +1,124 @@
+
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-	<link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asian Paints - Grid Color Changer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        #grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 10px;
+            justify-content: center;
+            margin: 30px auto;
+        }
+
+        #grid-item {
+            border: 2px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            background-color: transparent;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 
 <body>
-	<!-- the entire body must be written by student -->
-    <script type="text/javascript" src="./script.js">
-</script>
+
+    <h2>Asian Paints - Color Changer</h2>
+
+    <div id="grid-container">
+        <div id="grid-item" class="grid-item">1</div>
+        <div id="grid-item" class="grid-item">2</div>
+        <div id="grid-item" class="grid-item">3</div>
+        <div id="grid-item" class="grid-item">4</div>
+        <div id="grid-item" class="grid-item">5</div>
+        <div id="grid-item" class="grid-item">6</div>
+        <div id="grid-item" class="grid-item">7</div>
+        <div id="grid-item" class="grid-item">8</div>
+        <div id="grid-item" class="grid-item">9</div>
+    </div>
+
+    <input type="number" id="block_id"
+           placeholder="Enter Block ID (1-9)"
+           min="1" max="9">
+
+    <input type="text" id="colour_id"
+           placeholder="Enter Color (e.g. red)">
+
+    <br>
+
+    <button id="change_button" onclick="changeColor()">
+        Change Color
+    </button>
+
+    <button id="Reset" onclick="resetGrid()">
+        Reset
+    </button>
+
+    <script>
+        function changeColor() {
+
+            let blockId = document.getElementById("block_id").value;
+            let color = document.getElementById("colour_id").value;
+
+            let items = document.querySelectorAll(".grid-item");
+
+            // Reset all grid elements first
+            items.forEach(function(item) {
+                item.style.backgroundColor = "transparent";
+            });
+
+            // Validate block ID
+            if (blockId < 1 || blockId > 9 || blockId === "") {
+                alert("Please enter a valid block ID between 1 and 9");
+                return;
+            }
+
+            // Validate color
+            if (color.trim() === "") {
+                alert("Please enter a color");
+                return;
+            }
+
+            // Change selected block color
+            items[blockId - 1].style.backgroundColor = color;
+        }
+
+        function resetGrid() {
+
+            let items = document.querySelectorAll(".grid-item");
+
+            items.forEach(function(item) {
+                item.style.backgroundColor = "transparent";
+            });
+
+            document.getElementById("block_id").value = "";
+            document.getElementById("colour_id").value = "";
+        }
+    </script>
 
 </body>
-
 </html>
